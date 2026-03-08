@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Evolving Agents - Dynamic Memory & Continuous Operation</title>
+    <meta name="description" content="From Perception to Self-Evolution: Building Next-Generation Agent Systems Methodology">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #0f1419 0%, #1a1d24 50%, #2d3436 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+        .lang-btn {
+            background: rgba(77, 182, 172, 0.9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .lang-btn:hover {
+            background: #4db6ac;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(77, 182, 172, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(77, 182, 172, 0.2);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4db6ac;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #e0e2e8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #4db6ac;
+        }
+        
+        /* Mascot Section */
+        .mascot-section {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(77, 182, 172, 0.05) 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 107, 107, 0.2);
+        }
+        .mascot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .mascot-image {
+            font-size: 5rem;
+            animation: lobsterFloat 3s ease-in-out infinite;
+        }
+        @keyframes lobsterFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        .mascot-text h2 {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        .mascot-text p {
+            color: #8d93a6;
+            font-size: 1.1rem;
+        }
+        .mascot-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 20px;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #e0e2e8;
+            margin-bottom: 20px;
+        }
+        .hero-features {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .hero-feature {
+            background: rgba(77, 182, 172, 0.1);
+            color: #4db6ac;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .hero-image {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+        .hero-image img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(77, 182, 172, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .trust-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .badge {
+            background: rgba(77, 182, 172, 0.1);
+            color: #4db6ac;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-jd {
+            background: linear-gradient(135deg, #e43939 0%, #c81623 100%);
+            color: white;
+        }
+        .btn-jd:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(228, 57, 57, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e2e8;
+            border: 2px solid rgba(77, 182, 172, 0.3);
+        }
+        .btn-secondary:hover {
+            background: rgba(77, 182, 172, 0.2);
+            border-color: #4db6ac;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px 20px;
+            background: rgba(77, 182, 172, 0.05);
+            margin: 40px 0;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-num {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4db6ac;
+        }
+        .stat-label {
+            color: #8d93a6;
+            font-size: 0.9rem;
+        }
+
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #e0e2e8;
+            margin-bottom: 15px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #8d93a6;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 20px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, rgba(77, 182, 172, 0.1) 0%, rgba(38, 166, 154, 0.05) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(77, 182, 172, 0.2);
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #4db6ac;
+            box-shadow: 0 20px 40px rgba(77, 182, 172, 0.2);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            color: #e0e2e8;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .feature-card p {
+            color: #8d93a6;
+            line-height: 1.8;
+        }
+
+        /* Systems */
+        .systems {
+            padding: 80px 20px;
+            background: rgba(77, 182, 172, 0.03);
+        }
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .system-card {
+            background: linear-gradient(135deg, rgba(77, 182, 172, 0.08) 0%, rgba(38, 166, 154, 0.03) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(77, 182, 172, 0.15);
+            transition: all 0.3s;
+        }
+        .system-card:hover {
+            transform: translateY(-5px);
+            border-color: #4db6ac;
+            box-shadow: 0 10px 30px rgba(77, 182, 172, 0.15);
+        }
+        .system-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .system-card h3 {
+            color: #e0e2e8;
+            margin-bottom: 10px;
+        }
+        .system-card p {
+            color: #8d93a6;
+            font-size: 0.9rem;
+        }
+
+        /* Comic Section */
+        .comic-section {
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .comic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .comic-card {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(77, 182, 172, 0.05) 100%);
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .comic-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b6b;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+        .comic-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .comic-card h4 {
+            color: #e0e2e8;
+            margin-bottom: 10px;
+        }
+        .comic-card p {
+            color: #8d93a6;
+            font-size: 0.9rem;
+        }
+
+        /* Game Section */
+        .game-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(77, 182, 172, 0.05) 0%, rgba(255, 107, 107, 0.05) 100%);
+            text-align: center;
+        }
+        .game-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(77, 182, 172, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+        }
+        .game-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        .game-steps {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .step {
+            background: rgba(77, 182, 172, 0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: #4db6ac;
+            font-weight: bold;
+        }
+
+        /* Videos */
+        .videos {
+            padding: 80px 20px;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(77, 182, 172, 0.15);
+            transition: all 0.3s;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(77, 182, 172, 0.15);
+        }
+        .video-placeholder {
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-info h4 {
+            color: #e0e2e8;
+            margin-bottom: 10px;
+        }
+        .video-info p {
+            color: #8d93a6;
+            font-size: 0.9rem;
+        }
+
+        /* Preview */
+        .preview {
+            padding: 80px 20px;
+            background: rgba(77, 182, 172, 0.03);
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .preview-card {
+            background: linear-gradient(135deg, rgba(77, 182, 172, 0.08) 0%, rgba(38, 166, 154, 0.03) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(77, 182, 172, 0.2);
+        }
+        .preview-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .preview-card h4 {
+            color: #e0e2e8;
+            margin-bottom: 10px;
+        }
+        .preview-card p {
+            color: #8d93a6;
+            margin-bottom: 20px;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 80px 20px;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(77, 182, 172, 0.15);
+        }
+        .faq-question {
+            padding: 20px;
+            color: #e0e2e8;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: #8d93a6;
+            line-height: 1.8;
+        }
+
+        /* Author */
+        .author {
+            padding: 80px 20px;
+            background: rgba(77, 182, 172, 0.03);
+        }
+        .author-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .author-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            border: 1px solid rgba(77, 182, 172, 0.15);
+        }
+        .author-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .author-card h3 {
+            color: #e0e2e8;
+            margin-bottom: 10px;
+        }
+        .author-card p {
+            color: #8d93a6;
+            line-height: 1.8;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 20px;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(77, 182, 172, 0.15);
+        }
+        .testimonial-card p {
+            color: #e0e2e8;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .testimonial-card cite {
+            color: #4db6ac;
+            font-style: normal;
+        }
+
+        /* Progress */
+        .progress-section {
+            padding: 60px 20px;
+            background: rgba(77, 182, 172, 0.05);
+        }
+        .progress-bar-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #8d93a6;
+        }
+        .progress-bar {
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4db6ac 0%, #26a69a 100%);
+            border-radius: 10px;
+            animation: progressPulse 2s ease-in-out infinite;
+        }
+        @keyframes progressPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-num {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4db6ac;
+        }
+        .stat-label {
+            color: #8d93a6;
+            font-size: 0.9rem;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(77, 182, 172, 0.1) 0%, rgba(38, 166, 154, 0.05) 100%);
+        }
+        .btn-large {
+            padding: 20px 60px;
+            font-size: 1.3rem;
+        }
+        .price-tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(77, 182, 172, 0.15);
+            color: #4db6ac;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .cta-extra {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .cta-extra p {
+            margin: 0;
+            color: #8d93a6;
+        }
+
+        /* Share Section */
+        .share-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: rgba(255, 107, 107, 0.05);
+            border-top: 1px solid rgba(255, 107, 107, 0.2);
+        }
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .share-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        footer .links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        footer a {
+            color: #8d93a6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: #4db6ac;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero {
+                padding: 60px 20px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .author-grid {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                gap: 10px;
+            }
+            nav .container {
+                justify-content: center;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid,
+            .preview-grid,
+            .contact-grid,
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .btn-large {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn" onclick="switchLanguage('zh')">🇨🇳 中文</button>
+    </div>
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+        .lang-btn {
+            background: rgba(77, 182, 172, 0.9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .lang-btn:hover {
+            background: #4db6ac;
+            transform: translateY(-2px);
+        }
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🤖 Self-Evolving Agents</div>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#systems">7 Systems</a></li>
+                <li><a href="#comic">Comics</a></li>
+                <li><a href="#game">Game</a></li>
+                <li><a href="#author">Authors</a></li>
+                <li><a href="https://item.jd.com/10210690673015.html" target="_blank">Buy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mascot Section -->
+    <section class="mascot-section">
+        <div class="mascot-container">
+            <div class="mascot-image">🦞</div>
+            <div class="mascot-text">
+                <h2>Dr. Lobster: "Let me work for you 24/7!"</h2>
+                <p>Raise your AI lobster from beginner to evolution</p>
+                <span class="mascot-badge">🔥 Inspired by Fu Sheng's AI Lobster</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <span class="hero-badge">🔥 New Release January 2026</span>
+            <h1>Self-Evolving Agents</h1>
+            <p class="subtitle">Dynamic Memory & Continuous Operation Architecture</p>
+            <div class="hero-features">
+                <span class="hero-feature">✓ 7 Core Systems</span>
+                <span class="hero-feature">✓ Practical Cases</span>
+                <span class="hero-feature">✓ Google GDE Author</span>
+            </div>
+            <p style="color: #8d93a6; margin-bottom: 30px; font-size: 1.1rem; line-height: 1.8;">
+                From Perception to Self-Evolution: Building Next-Generation Agent Systems Methodology<br>
+                Transform AI from "Passive Response" to "Proactive Action"
+            </p>
+            <div class="hero-buttons">
+                <a href="https://item.jd.com/10210690673015.html" class="btn btn-jd" target="_blank">🛒 Buy on JD.com</a>
+                <a href="#preview" class="btn btn-secondary">📖 Free Preview</a>
+            </div>
+            <div class="trust-badges">
+                <span class="badge">📦 Fast Shipping</span>
+                <span class="badge">💰 Discount Available</span>
+                <span class="badge">⭐ Highly Rated</span>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://img14.360buyimg.com/n1/s450x450_jfs/t1/172088/30/52027/68330/691f8c76F78e5a7d2/6e3a6d5e0e5e5e5e.jpg" alt="Book Cover" onerror="this.src='https://via.placeholder.com/400x550/4db6ac/ffffff?text=Self-Evolving+Agents'">
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-num">272</span>
+            <span class="stat-label">Pages</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">7</span>
+            <span class="stat-label">Core Systems</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">12</span>
+            <span class="stat-label">Chapters</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">1</span>
+            <span class="stat-label">Complete Case Study</span>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">🔥 Why This Book?</h2>
+            <p class="section-subtitle">Forward-looking × Systematic × Practical - Three Dimensions to Master Agent Technology</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔮</div>
+                    <h3>Forward-Looking Vision</h3>
+                    <p>Not just basic concepts, but frontier exploration of self-evolution and continuous operation. Learn where agent technology is heading in the next 3-5 years.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧩</div>
+                    <h3>Systematic Breakdown</h3>
+                    <p>7 core systems: Perception, Tools, Reasoning, Memory, Reflection, Action, Collaboration. Complete methodology from theory to practice.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Practical Implementation</h3>
+                    <p>Complete automated job-hunting agent case study. Code + architecture + optimization, ready to use in real projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7 Systems -->
+    <section class="systems" id="systems">
+        <div class="container">
+            <h2 class="section-title">🧠 7 Core Systems</h2>
+            <p class="section-subtitle">Complete agent architecture from input to evolution</p>
+            <div class="systems-grid">
+                <div class="system-card">
+                    <div class="system-emoji">👁️</div>
+                    <h3>Perception</h3>
+                    <p>Multi-modal input processing</p>
+                </div>
+                <div class="system-card">
+                    <div class="system-emoji">🛠️</div>
+                    <h3>Tools</h3>
+                    <p>External capability integration</p>
+                </div>
+                <div class="system-card">
+                    <div class="system-emoji">🤖</div>
+                    <h3>Reasoning</h3>
+                    <p>Logic analysis & decision making</p>
+                </div>
+                <div class="system-card">
+                    <div class="system-emoji">💾</div>
+                    <h3>Memory</h3>
+                    <p>Dynamic memory management</p>
+                </div>
+                <div class="system-card">
+                    <div class="system-emoji">🤔</div>
+                    <h3>Reflection</h3>
+                    <p>Self-evaluation & optimization</p>
+                </div>
+                <div class="system-card">
+                    <div class="system-emoji">⚡</div>
+                    <h3>Action</h3>
+                    <p>Execution & feedback</p>
+                </div>
+                <div class="system-card">
+                    <div class="system-emoji">👥</div>
+                    <h3>Collaboration</h3>
+                    <p>Multi-agent coordination</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comic Section -->
+    <section class="comic-section" id="comic">
+        <div class="container">
+            <h2 class="section-title">📖 Learn with Comics</h2>
+            <p style="text-align: center; color: #8d93a6; max-width: 600px; margin: 0 auto;">
+                Low-barrier presentation like Fu Sheng's "AI Lobster"
+            </p>
+            <div class="comic-grid">
+                <div class="comic-card">
+                    <div class="comic-emoji">🦞</div>
+                    <h4>Ep.1: Lobster Birth</h4>
+                    <p>What is a self-evolving agent?</p>
+                </div>
+                <div class="comic-card">
+                    <div class="comic-emoji">🧠</div>
+                    <h4>Ep.2: 7 Organs</h4>
+                    <p>7 core systems explained</p>
+                </div>
+                <div class="comic-card">
+                    <div class="comic-emoji">💾</div>
+                    <h4>Ep.3: Learning Memory</h4>
+                    <p>Dynamic memory system</p>
+                </div>
+                <div class="comic-card">
+                    <div class="comic-emoji">🤔</div>
+                    <h4>Ep.4: Starting Reflection</h4>
+                    <p>Self-evaluation & optimization</p>
+                </div>
+                <div class="comic-card">
+                    <div class="comic-emoji">🚀</div>
+                    <h4>Ep.5: Taking Action</h4>
+                    <p>From passive to proactive</p>
+                </div>
+                <div class="comic-card">
+                    <div class="comic-emoji">👥</div>
+                    <h4>Ep.6: Team Work</h4>
+                    <p>Multi-agent collaboration</p>
+                </div>
+                <div class="comic-card">
+                    <div class="comic-emoji">⭐</div>
+                    <h4>Ep.7: Evolution</h4>
+                    <p>Continuous self-evolution</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#preview" class="btn btn-secondary">📖 Read Full Comics</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section class="game-section" id="game">
+        <div class="game-box">
+            <div class="game-emoji">🎮</div>
+            <h2 style="color: #4db6ac; margin-bottom: 15px;">Raise an AI Lobster to Work for You</h2>
+            <p style="color: #8d93a6; margin-bottom: 30px;">
+                Create your AI lobster, feed → learn → evolve, working 24/7
+            </p>
+            <div class="game-steps">
+                <div class="step">🥚 Create Lobster</div>
+                <div class="step">📚 Feed & Learn</div>
+                <div class="step">💪 Training</div>
+                <div class="step">🚀 Evolve & Work</div>
+            </div>
+            <a href="#preview" class="btn btn-jd">🎯 Start Raising (Free)</a>
+            <p style="color: #8d93a6; font-size: 0.9rem; margin-top: 20px;">
+                Complete raising to unlock full preview + source code
+            </p>
+        </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="videos" id="videos">
+        <div class="container">
+            <h2 class="section-title">🎬 100 Promotional Videos</h2>
+            <p class="section-subtitle">Short videos to quickly understand core concepts</p>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-placeholder">🎬</div>
+                    <div class="video-info">
+                        <h4>What is Self-Evolution?</h4>
+                        <p>1-minute explanation of core concepts</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🎬</div>
+                    <div class="video-info">
+                        <h4>7 Systems Overview</h4>
+                        <p>Complete architecture walkthrough</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🎬</div>
+                    <div class="video-info">
+                        <h4>Job-Hunting Agent Demo</h4>
+                        <p>Real-world case study</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">🎬</div>
+                    <div class="video-info">
+                        <h4>Author Interview</h4>
+                        <p>Behind the book creation</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px; color: #8d93a6;">
+                <p>🔨 More videos generating... 100 total</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview -->
+    <section class="preview" id="preview">
+        <div class="container">
+            <h2 class="section-title">📖 Free Preview</h2>
+            <p class="section-subtitle">Try before you buy - Download resources</p>
+            <div class="preview-grid">
+                <div class="preview-card">
+                    <div class="preview-emoji">📄</div>
+                    <h4>Chapter 1 PDF</h4>
+                    <p>Complete first chapter preview</p>
+                    <a href="#" class="btn btn-secondary">📥 Download</a>
+                </div>
+                <div class="preview-card">
+                    <div class="preview-emoji">💻</div>
+                    <h4>Source Code</h4>
+                    <p>GitHub repository access</p>
+                    <a href="#" class="btn btn-secondary">🔗 View Code</a>
+                </div>
+                <div class="preview-card">
+                    <div class="preview-emoji">🎨</div>
+                    <h4>Posters</h4>
+                    <p>7 core system diagrams</p>
+                    <a href="#" class="btn btn-secondary">📥 Download</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">❓ FAQ</h2>
+            <p class="section-subtitle">Common questions answered</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Who is this book for? ▼</div>
+                    <div class="faq-answer">
+                        <p>• AI engineers wanting to build agent systems<br>
+                        • Technical leaders planning AI product roadmaps<br>
+                        • Students/researchers studying AI architecture<br>
+                        • Developers interested in LLM applications</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do I need programming experience? ▼</div>
+                    <div class="faq-answer">
+                        <p>Basic programming knowledge is helpful. The book balances theory and practice - conceptual chapters need no coding, while practical cases benefit from programming experience.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Are there supporting resources? ▼</div>
+                    <div class="faq-answer">
+                        <p>Yes! Includes:<br>
+                        • GitHub code repository<br>
+                        • 7 core system diagrams<br>
+                        • Reader community access<br>
+                        • Author Q&A sessions</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How to get the book? ▼</div>
+                    <div class="faq-answer">
+                        <p>Available on JD.com and other major book retailers. Ships nationwide. Check the link above for current promotions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Any discounts? ▼</div>
+                    <div class="faq-answer">
+                        <p>First 1000 buyers get signed edition + bonus course. Join reader community for group purchase discounts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author -->
+    <section class="author" id="author">
+        <div class="container">
+            <h2 class="section-title">👨‍💻 Authors</h2>
+            <p class="section-subtitle">8 years of AI engineering experience distilled</p>
+            <div class="author-grid">
+                <div class="author-card">
+                    <div class="author-avatar">👨‍💻</div>
+                    <h3>Zhang Yixin</h3>
+                    <p><strong>Google GDE (Developer Expert)</strong></p>
+                    <p>8 years AI development experience. NeurIPS 2025 CURE-Bench Runner-up. Focused on agent architecture and self-evolving systems.</p>
+                </div>
+                <div class="author-card">
+                    <div class="author-avatar">👩‍🔬</div>
+                    <h3>Xie Tingting</h3>
+                    <p><strong>SenseTime PhD</strong></p>
+                    <p>AI researcher specializing in intelligent agent architectures. Deep expertise in machine learning and computer vision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">💬 Reader Reviews</h2>
+            <p class="section-subtitle">Real feedback from engineers and technical leaders</p>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Finally a book that explains agent architecture clearly! The 7-system breakdown is excellent, and the job-hunting agent case is immediately applicable."</p>
+                    <cite>— Senior AI Engineer at Big Tech</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The Google GDE experience really shows. This is practical methodology from real implementation, not just theory. Highly recommend for agent developers!"</p>
+                    <cite>— Startup CTO</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Complete loop from perception to action, plus cutting-edge content on self-evolution and continuous operation. Worth keeping on desk for reference."</p>
+                    <cite>— AI Lab Researcher</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="progress-bar-container">
+                <div class="progress-info">
+                    <span>📚 Book Progress</span>
+                    <span>Helped 1000+ readers master agent development</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <span class="stat-num">1000+</span>
+                        <span class="stat-label">Readers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">500+</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">98%</span>
+                        <span class="stat-label">Positive</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">24h</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>🚀 Start Your Agent Journey</h2>
+            <p>When agents have memory and reflection, AI becomes more than a tool - it becomes an evolution partner</p>
+            <div class="price-box">
+                <div class="price"><span>Price</span>¥99.00</div>
+                <div class="price-tags">
+                    <span class="tag">📦 Fast Shipping</span>
+                    <span class="tag">💰 Discount Available</span>
+                    <span class="tag">🎁 Free Source Code</span>
+                </div>
+            </div>
+            <br>
+            <a href="https://item.jd.com/10210690673015.html" class="btn btn-jd btn-large" target="_blank">🛒 Buy on JD.com</a>
+            <div class="cta-extra">
+                <p>🎯 Purchase includes: Reader Community + Author Q&A + Continuous Updates</p>
+            </div>
+            <p style="margin-top: 40px; color: #8d93a6; font-size: 0.95rem; line-height: 1.8;">
+                📦 Published January 2026 | 272 Pages | ISBN 978-7-121-51835-5<br>
+                ✨ Publishing House of Electronics Industry | Nationwide Distribution
+            </p>
+        </div>
+    </section>
+
+    <!-- Share Section -->
+    <section class="share-section">
+        <div class="container">
+            <h2 style="color: #ff6b6b; margin-bottom: 15px;">📢 Share with Friends</h2>
+            <p style="color: #8d93a6; max-width: 600px; margin: 0 auto 30px;">
+                Share and unlock full preview + source code + reader community
+            </p>
+            <div class="share-buttons">
+                <button class="share-btn" onclick="shareToWeChat()">
+                    <span>💬</span> WeChat
+                </button>
+                <button class="share-btn" onclick="shareToQQ()">
+                    <span>🐧</span> QQ
+                </button>
+                <button class="share-btn" onclick="shareToTwitter()">
+                    <span>🐦</span> Twitter
+                </button>
+                <button class="share-btn" onclick="copyLink()">
+                    <span>🔗</span> Copy Link
+                </button>
+            </div>
+            <p style="color: #8d93a6; font-size: 0.85rem; margin-top: 20px;">
+                🎁 Share screenshot to official account for signed edition + author Q&A
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="https://item.jd.com/10210690673015.html" target="_blank">🛒 Buy on JD</a>
+                <a href="#features">✨ Features</a>
+                <a href="#systems">🧠 7 Systems</a>
+                <a href="#comic">📖 Comics</a>
+                <a href="#game">🎮 Game</a>
+                <a href="#videos">🎬 Videos</a>
+                <a href="#preview">📖 Preview</a>
+                <a href="#faq">❓ FAQ</a>
+                <a href="#author">👨‍💻 Authors</a>
+                <a href="#contact">📬 Contact</a>
+            </div>
+            <div style="text-align: center; margin: 20px 0; color: #8d93a6; font-size: 0.9rem;">
+                <p>🦞 Designed with Fu Sheng's "AI Lobster" Philosophy | Optimized by 8 Agents</p>
+            </div>
+            <p>© 2026 Self-Evolving Agents - Zhang Yixin & Xie Tingting | Publishing House of Electronics Industry</p>
+            <p style="margin-top: 15px;">🤖 Website auto-generated by AI Agent</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Language switch
+        function switchLanguage(lang) {
+            if (lang === 'zh') {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Share functions
+        function shareToWeChat() {
+            alert('📢 Share to WeChat\n\nCopy link and paste to WeChat:\n\n' + window.location.href + '\n\n🎁 Share screenshot for signed edition + author Q&A!');
+            copyLink();
+        }
+
+        function shareToQQ() {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent('Self-Evolving Agents - Raise AI Lobster to Work for You');
+            window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${url}&title=${title}`, '_blank');
+        }
+
+        function shareToTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent('Self-Evolving Agents - Dynamic Memory & Continuous Operation');
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${title}`, '_blank');
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('✅ Link copied!\n\n' + window.location.href + '\n\nPaste and share! 🎁');
+            }).catch(() => {
+                prompt('Copy link:', window.location.href);
+            });
+        }
+
+        // Geo-location based language detection (simplified)
+        function detectAndRedirect() {
+            // Check if already on correct version
+            const path = window.location.pathname;
+            const isEnglish = path.includes('index-en.html');
+            
+            // Simple browser language detection
+            const browserLang = navigator.language || navigator.userLanguage;
+            const isChinese = browserLang.toLowerCase().includes('zh');
+            
+            // If Chinese user on English page, suggest switch
+            if (isChinese && isEnglish) {
+                console.log('Chinese user detected on English page');
+                // Could show language switch prompt here
+            }
+        }
+
+        // Run on page load
+        detectAndRedirect();
+    </script>
+</body>
+</html>

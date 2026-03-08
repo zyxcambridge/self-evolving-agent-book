@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting... | 正在跳转...</title>
+    <script>
+        // Smart geo-location based redirect
+        function smartRedirect() {
+            const userLang = navigator.language || navigator.userLanguage || 'en';
+            const isChinese = userLang.toLowerCase().includes('zh');
+            
+            // Also check timezone as backup
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            const isChinaTimezone = timezone.includes('Shanghai') || timezone.includes('Chongqing');
+            
+            // Redirect based on language + timezone
+            if (isChinese || isChinaTimezone) {
+                window.location.href = 'index.html';
+            } else {
+                window.location.href = 'index-en.html';
+            }
+        }
+
+        // Run immediately
+        smartRedirect();
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f1419 0%, #1a1d24 50%, #2d3436 100%);
+            color: #e0e2e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .loader {
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .text {
+            margin-top: 20px;
+            color: #8d93a6;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="loader">🌍</div>
+        <div class="text">
+            <p>Detecting your location... | 正在检测您的位置...</p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">Redirecting automatically | 自动跳转中</p>
+        </div>
+    </div>
+</body>
+</html>

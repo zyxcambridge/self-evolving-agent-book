@@ -24,6 +24,28 @@
             padding: 20px;
         }
         
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+        .lang-btn {
+            background: rgba(77, 182, 172, 0.9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .lang-btn:hover {
+            background: #4db6ac;
+            transform: translateY(-2px);
+        }
+
         /* Navigation */
         nav {
             background: rgba(77, 182, 172, 0.1);
@@ -877,6 +899,11 @@
     </style>
 </head>
 <body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn" onclick="switchLanguage('en')">🇬🇧 English</button>
+    </div>
+
     <!-- Navigation -->
     <nav>
         <div class="container">
@@ -884,6 +911,8 @@
             <ul>
                 <li><a href="#features">亮点</a></li>
                 <li><a href="#systems">7 大系统</a></li>
+                <li><a href="#comic">漫画</a></li>
+                <li><a href="#game">游戏</a></li>
                 <li><a href="#videos">视频</a></li>
                 <li><a href="#preview">试读</a></li>
                 <li><a href="#faq">问答</a></li>
@@ -1444,7 +1473,14 @@
             });
         });
 
-        // Share functions (傅盛社交传播理念)
+        // Language switch
+        function switchLanguage(lang) {
+            if (lang === 'en') {
+                window.location.href = 'index-en.html';
+            }
+        }
+
+        // Share functions
         function shareToWeChat() {
             alert('📢 分享到微信\\n\\n长按复制链接，然后粘贴到微信好友！\\n\\n' + window.location.href + '\\n\\n🎁 分享后截图发公众号，赠签名版 + 作者答疑！');
             copyLink();
@@ -1469,6 +1505,35 @@
                 prompt('复制链接:', window.location.href);
             });
         }
+
+        // Geo-location based auto language detection
+        function autoDetectLanguage() {
+            // Check if user already has language preference
+            const savedLang = localStorage.getItem('preferred_language');
+            if (savedLang) {
+                return; // User already chose, don't auto-redirect
+            }
+
+            // Get browser language
+            const browserLang = navigator.language || navigator.userLanguage || '';
+            const isChinese = browserLang.toLowerCase().includes('zh');
+            
+            // Get current page
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const isEnglishPage = currentPage.includes('index-en.html');
+            
+            // Auto-redirect based on browser language
+            if (isChinese && isEnglishPage) {
+                console.log('Chinese user detected on English page, suggesting switch...');
+                // Could show a gentle prompt here
+            } else if (!isChinese && !isEnglishPage && !currentPage.includes('index-en.html')) {
+                console.log('Non-Chinese user detected on Chinese page, suggesting switch...');
+                // Could show a gentle prompt here
+            }
+        }
+
+        // Run auto-detection on page load
+        window.addEventListener('load', autoDetectLanguage);
     </script>
 </body>
 </html>
