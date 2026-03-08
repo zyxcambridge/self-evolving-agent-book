@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《自进化智能体》- 张益新 著</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1a1d24 0%, #2d3436 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 20px;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #4db6ac;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #8d93a6;
+            margin-bottom: 30px;
+        }
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(77, 182, 172, 0.3);
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px 10px 10px 0;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(77, 182, 172, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #4db6ac;
+        }
+        /* Features */
+        .features {
+            background: rgba(255,255,255,0.05);
+            padding: 80px 20px;
+        }
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #4db6ac;
+            margin-bottom: 60px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.08);
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 4px solid #4db6ac;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-card h3 {
+            color: #4db6ac;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        .feature-card p {
+            color: #b0b3b8;
+            line-height: 1.8;
+        }
+        /* Author */
+        .author {
+            padding: 80px 20px;
+        }
+        .author h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #4db6ac;
+            margin-bottom: 60px;
+        }
+        .author-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .author-card {
+            background: rgba(255,255,255,0.08);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .author-card h3 {
+            color: #4db6ac;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        .author-card ul {
+            list-style: none;
+            text-align: left;
+            color: #b0b3b8;
+        }
+        .author-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .author-card li:before {
+            content: "✓ ";
+            color: #4db6ac;
+        }
+        /* Chapters */
+        .chapters {
+            background: rgba(255,255,255,0.05);
+            padding: 80px 20px;
+        }
+        .chapters h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #4db6ac;
+            margin-bottom: 60px;
+        }
+        .chapter-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .chapter-item {
+            background: rgba(255,255,255,0.08);
+            padding: 25px 30px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .chapter-item h3 {
+            color: #e0e2e8;
+            font-size: 1.2rem;
+        }
+        .chapter-item .page {
+            color: #4db6ac;
+            font-weight: bold;
+        }
+        /* CTA */
+        .cta {
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 2.5rem;
+            color: #4db6ac;
+            margin-bottom: 30px;
+        }
+        .cta p {
+            font-size: 1.3rem;
+            color: #8d93a6;
+            margin-bottom: 40px;
+        }
+        .price {
+            font-size: 3rem;
+            color: #4db6ac;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .price span {
+            font-size: 1.5rem;
+            color: #8d93a6;
+        }
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.3);
+            padding: 40px 20px;
+            text-align: center;
+            color: #8d93a6;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 40px 20px;
+            }
+            .features h2, .author h2, .chapters h2, .cta h2 {
+                font-size: 1.8rem;
+            }
+            .author-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>自进化智能体</h1>
+            <p class="subtitle">动态记忆与持续运行的架构实践</p>
+            <p style="color: #8d93a6; margin-bottom: 30px; font-size: 1.1rem;">
+                从感知到自进化：构建下一代智能体的系统方法论<br>
+                附赠"自动化求职智能体"实战案例
+            </p>
+            <a href="https://item.jd.com/10210690673015.html" class="btn" target="_blank">🛒 京东购买</a>
+            <a href="#chapters" class="btn btn-secondary">📖 查看目录</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://img14.360buyimg.com/n1/s450x450_jfs/t1/172088/30/52027/68330/691f8c76F78e5a7d2/6e3a6d5e0e5e5e5e.jpg" alt="《自进化智能体》书籍封面" onerror="this.src='https://via.placeholder.com/400x550/4db6ac/ffffff?text=自进化智能体'">
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2>🔥 三大核心亮点</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🔮 前瞻视野</h3>
+                <p>大胆切入当前最炙手可热的前沿领域——让智能体具备像生命体一样的"自进化"能力，以及作为服务长期稳定运行的"持续运行"能力。代表技术的未来，抢占发展先机。</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏗️ 系统拆解</h3>
+                <p>不泛泛而谈，将智能体拆解为<strong>感知、工具、推理规划、记忆、反思、动作</strong>七大核心系统，逐一深入剖析，构建完整知识体系。</p>
+            </div>
+            <div class="feature-card">
+                <h3>💡 实战落地</h3>
+                <p>融合强化学习、评估体系等优化方法论，更以"自动化求职智能体"为蓝本，给出详尽的、可参考的实战案例，将先进理论转化为实际解决方案。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author -->
+    <section class="author">
+        <h2>👨‍💻 作者简介</h2>
+        <div class="author-grid">
+            <div class="author-card">
+                <h3>张益新</h3>
+                <ul>
+                    <li>资深人工智能专家，Google 机器学习开发专家 (GDE)</li>
+                    <li>8 年一线算法工程经验，专长于 AI 商业落地</li>
+                    <li>经验覆盖零售、芯片、自动驾驶等多个行业</li>
+                    <li>相关产品曾展示给国家总理</li>
+                    <li>NeurIPS 2025 CURE-Bench 全球竞赛亚军</li>
+                </ul>
+            </div>
+            <div class="author-card">
+                <h3>谢婷婷</h3>
+                <ul>
+                    <li>资深算法研究员，伦敦玛丽女王大学博士</li>
+                    <li>曾任商汤科技研究员，主导"商量"粤语版开发</li>
+                    <li>CVPR 2025、ECCV 2022 杰出审稿人</li>
+                    <li>研究方向：少样本学习与时序信息理解</li>
+                    <li>NeurIPS 2025 CURE-Bench 全球竞赛亚军</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapters -->
+    <section class="chapters" id="chapters">
+        <h2>📑 完整目录</h2>
+        <div class="chapter-list">
+            <div class="chapter-item">
+                <h3>第 1 章 智能体基础概念</h3>
+                <span class="page">001</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 2 章 感知系统</h3>
+                <span class="page">032</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 3 章 工具系统</h3>
+                <span class="page">049</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 4 章 推理规划决策系统</h3>
+                <span class="page">066</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 5 章 记忆系统</h3>
+                <span class="page">085</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 6 章 反思系统</h3>
+                <span class="page">103</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 7 章 动作系统</h3>
+                <span class="page">123</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 8 章 强化学习优化</h3>
+                <span class="page">145</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 9 章 评估体系</h3>
+                <span class="page">167</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 10 章 自进化智能体</h3>
+                <span class="page">189</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 11 章 持续运行智能体</h3>
+                <span class="page">210</span>
+            </div>
+            <div class="chapter-item">
+                <h3>第 12 章 实战：自动化求职智能体</h3>
+                <span class="page">235</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>🚀 立即开启智能体之旅</h2>
+        <p>当智能体拥有记忆与反思能力，AI 将不再是工具，而是进化伙伴</p>
+        <div class="price"><span>定价</span> ¥99.00</div>
+        <a href="https://item.jd.com/10210690673015.html" class="btn" target="_blank">🛒 京东立即购买</a>
+        <p style="margin-top: 30px; color: #8d93a6; font-size: 0.9rem;">
+            📦 2026 年 1 月出版 | 272 页 | 16 开 | ISBN 978-7-121-51835-5
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026《自进化智能体》- 张益新 谢婷婷 著 | 电子工业出版社</p>
+        <p style="margin-top: 10px;">本网站由 AI 智能体自动生成 🤖</p>
+    </footer>
+</body>
+</html>
