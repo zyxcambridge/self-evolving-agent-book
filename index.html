@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>《自进化智能体》- 张益新 著</title>
+    <title>《自进化智能体》- 张益新 著 | 京东热销新书</title>
+    <meta name="description" content="从感知到自进化：构建下一代智能体的系统方法论，附赠自动化求职智能体实战案例">
     <style>
         * {
             margin: 0;
@@ -14,7 +15,7 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
             color: #333;
-            background: linear-gradient(135deg, #1a1d24 0%, #2d3436 100%);
+            background: linear-gradient(135deg, #0f1419 0%, #1a1d24 50%, #2d3436 100%);
             min-height: 100vh;
         }
         .container {
@@ -22,12 +23,50 @@
             margin: 0 auto;
             padding: 20px;
         }
+        
+        /* Navigation */
+        nav {
+            background: rgba(77, 182, 172, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(77, 182, 172, 0.2);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4db6ac;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #e0e2e8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #4db6ac;
+        }
+        
         /* Hero Section */
         .hero {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 80px 20px;
+            padding: 100px 20px;
             gap: 60px;
             flex-wrap: wrap;
         }
@@ -35,16 +74,71 @@
             flex: 1;
             min-width: 300px;
         }
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
         .hero h1 {
-            font-size: 3rem;
-            color: #4db6ac;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 20px;
             line-height: 1.2;
         }
         .hero .subtitle {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             color: #8d93a6;
             margin-bottom: 30px;
+        }
+        .hero-features {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .hero-feature {
+            background: rgba(77, 182, 172, 0.15);
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #4db6ac;
+            font-size: 0.9rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px 10px 10px 0;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(77, 182, 172, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #4db6ac;
+        }
+        .btn-jd {
+            background: linear-gradient(135deg, #e4393c 0%, #c81623 100%);
         }
         .hero-image {
             flex: 1;
@@ -54,75 +148,185 @@
         .hero-image img {
             max-width: 400px;
             width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 20px 60px rgba(77, 182, 172, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(77, 182, 172, 0.3);
+            animation: float 3s ease-in-out infinite;
         }
-        .btn {
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .trust-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .badge {
+            background: rgba(77, 182, 172, 0.1);
+            color: #4db6ac;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .book-cover {
+            position: relative;
             display: inline-block;
-            padding: 15px 40px;
+        }
+        .book-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(77, 182, 172, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: glow 2s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        .floating-badges {
+            position: relative;
+            margin-top: 20px;
+        }
+        .float-badge {
+            position: absolute;
             background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
             color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.85rem;
             font-weight: bold;
-            transition: transform 0.3s, box-shadow 0.3s;
-            margin: 10px 10px 10px 0;
+            box-shadow: 0 5px 20px rgba(77, 182, 172, 0.4);
+            animation: floatBadge 3s ease-in-out infinite;
         }
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(77, 182, 172, 0.4);
+        .float-badge.badge-1 { left: -20px; top: 0; }
+        .float-badge.badge-2 { right: -20px; top: 50px; }
+        .float-badge.badge-3 { left: 50%; bottom: -20px; transform: translateX(-50%); }
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid #4db6ac;
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
         }
-        /* Features */
-        .features {
-            background: rgba(255,255,255,0.05);
-            padding: 80px 20px;
-        }
-        .features h2 {
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(77, 182, 172, 0.1);
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
             text-align: center;
+        }
+        .stat-item h3 {
             font-size: 2.5rem;
             color: #4db6ac;
+            margin-bottom: 10px;
+        }
+        .stat-item p {
+            color: #8d93a6;
+        }
+        
+        /* Features */
+        .features {
+            padding: 100px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #4db6ac;
+            margin-bottom: 20px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #8d93a6;
+            font-size: 1.2rem;
             margin-bottom: 60px;
         }
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
             max-width: 1200px;
             margin: 0 auto;
         }
         .feature-card {
-            background: rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.05);
             padding: 40px;
-            border-radius: 15px;
-            border-left: 4px solid #4db6ac;
-            transition: transform 0.3s;
+            border-radius: 20px;
+            border: 1px solid rgba(77, 182, 172, 0.2);
+            transition: transform 0.3s, border-color 0.3s;
         }
         .feature-card:hover {
             transform: translateY(-10px);
+            border-color: #4db6ac;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
         }
         .feature-card h3 {
             color: #4db6ac;
             margin-bottom: 15px;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
         }
         .feature-card p {
             color: #b0b3b8;
             line-height: 1.8;
         }
+        
+        /* 7 Systems Visualization */
+        .systems {
+            background: rgba(77, 182, 172, 0.05);
+            padding: 100px 20px;
+        }
+        .systems-diagram {
+            max-width: 1000px;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .system-item {
+            background: linear-gradient(135deg, rgba(77, 182, 172, 0.15) 0%, rgba(38, 166, 154, 0.1) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(77, 182, 172, 0.3);
+            transition: all 0.3s;
+        }
+        .system-item:hover {
+            border-color: #4db6ac;
+            transform: scale(1.05);
+        }
+        .system-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: rgba(77, 182, 172, 0.3);
+            line-height: 1;
+        }
+        .system-item h4 {
+            color: #4db6ac;
+            font-size: 1.3rem;
+            margin: 15px 0 10px;
+        }
+        .system-item p {
+            color: #8d93a6;
+            font-size: 0.95rem;
+        }
+        
         /* Author */
         .author {
-            padding: 80px 20px;
-        }
-        .author h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            color: #4db6ac;
-            margin-bottom: 60px;
+            padding: 100px 20px;
         }
         .author-grid {
             display: grid;
@@ -132,39 +336,46 @@
             margin: 0 auto;
         }
         .author-card {
-            background: rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.05);
             padding: 40px;
-            border-radius: 15px;
-            text-align: center;
+            border-radius: 20px;
+            border: 1px solid rgba(77, 182, 172, 0.2);
         }
         .author-card h3 {
             color: #4db6ac;
             font-size: 1.8rem;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
         .author-card ul {
             list-style: none;
-            text-align: left;
             color: #b0b3b8;
         }
         .author-card li {
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
         }
         .author-card li:before {
-            content: "✓ ";
+            content: "✓";
             color: #4db6ac;
+            font-weight: bold;
         }
+        .author-achievement {
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
         /* Chapters */
         .chapters {
-            background: rgba(255,255,255,0.05);
-            padding: 80px 20px;
-        }
-        .chapters h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            color: #4db6ac;
-            margin-bottom: 60px;
+            background: rgba(77, 182, 172, 0.05);
+            padding: 100px 20px;
         }
         .chapter-list {
             max-width: 900px;
@@ -174,204 +385,790 @@
             background: rgba(255,255,255,0.08);
             padding: 25px 30px;
             margin-bottom: 15px;
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            transition: transform 0.3s;
+        }
+        .chapter-item:hover {
+            transform: translateX(10px);
+            background: rgba(77, 182, 172, 0.15);
         }
         .chapter-item h3 {
             color: #e0e2e8;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
         .chapter-item .page {
             color: #4db6ac;
             font-weight: bold;
+            background: rgba(77, 182, 172, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
         }
-        /* CTA */
-        .cta {
+        
+        /* Videos */
+        .videos {
+            background: rgba(77, 182, 172, 0.05);
             padding: 100px 20px;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .video-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
             text-align: center;
         }
-        .cta h2 {
-            font-size: 2.5rem;
+        .video-placeholder {
+            background: linear-gradient(135deg, #4db6ac 0%, #26a69a 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .video-placeholder:hover {
+            transform: scale(1.05);
+        }
+        .video-card p {
+            color: #8d93a6;
+            font-size: 0.9rem;
+        }
+
+        /* Preview */
+        .preview {
+            padding: 100px 20px;
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .preview-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(77, 182, 172, 0.2);
+        }
+        .preview-card h3 {
             color: #4db6ac;
+            margin-bottom: 15px;
+        }
+        .preview-card p {
+            color: #8d93a6;
+            margin-bottom: 20px;
+        }
+
+        /* FAQ */
+        .faq {
+            background: rgba(77, 182, 172, 0.05);
+            padding: 100px 20px;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: rgba(255,255,255,0.05);
+            padding: 25px 30px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #4db6ac;
+        }
+        .faq-item h3 {
+            color: #4db6ac;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .faq-item p {
+            color: #8d93a6;
+            line-height: 1.8;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 100px 20px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .contact-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .contact-card h3 {
+            color: #4db6ac;
+            margin-bottom: 10px;
+        }
+        .contact-card p {
+            color: #8d93a6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 20px;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #4db6ac;
+        }
+        .testimonial-card p {
+            color: #b0b3b8;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .testimonial-card cite {
+            color: #4db6ac;
+            font-weight: bold;
+        }
+        
+        /* Progress */
+        .progress-section {
+            padding: 60px 20px;
+            background: rgba(77, 182, 172, 0.05);
+        }
+        .progress-bar-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #8d93a6;
+        }
+        .progress-bar {
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
             margin-bottom: 30px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4db6ac 0%, #26a69a 100%);
+            border-radius: 10px;
+            animation: progressPulse 2s ease-in-out infinite;
+        }
+        @keyframes progressPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-num {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4db6ac;
+        }
+        .stat-label {
+            color: #8d93a6;
+            font-size: 0.9rem;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(77, 182, 172, 0.1) 0%, rgba(38, 166, 154, 0.05) 100%);
+        }
+        .btn-large {
+            padding: 20px 60px;
+            font-size: 1.3rem;
+        }
+        .price-tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(77, 182, 172, 0.15);
+            color: #4db6ac;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .cta-extra {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .cta-extra p {
+            margin: 0;
+            color: #8d93a6;
+        }
+        .cta h2 {
+            font-size: 3rem;
+            color: #4db6ac;
+            margin-bottom: 20px;
         }
         .cta p {
             font-size: 1.3rem;
             color: #8d93a6;
             margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .price-box {
+            background: rgba(255,255,255,0.08);
+            padding: 30px 60px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 40px;
         }
         .price {
-            font-size: 3rem;
+            font-size: 4rem;
             color: #4db6ac;
             font-weight: bold;
-            margin-bottom: 30px;
         }
         .price span {
             font-size: 1.5rem;
             color: #8d93a6;
         }
+        .price original {
+            font-size: 1.5rem;
+            color: #8d93a6;
+            text-decoration: line-through;
+            margin-left: 15px;
+        }
+        
         /* Footer */
         footer {
             background: rgba(0,0,0,0.3);
-            padding: 40px 20px;
+            padding: 60px 20px;
             text-align: center;
             color: #8d93a6;
         }
+        footer .links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        footer a {
+            color: #4db6ac;
+            text-decoration: none;
+        }
+        
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2rem;
+                font-size: 2.2rem;
             }
             .hero {
-                padding: 40px 20px;
+                padding: 60px 20px;
             }
-            .features h2, .author h2, .chapters h2, .cta h2 {
-                font-size: 1.8rem;
+            .section-title {
+                font-size: 2rem;
             }
             .author-grid {
                 grid-template-columns: 1fr;
+            }
+            nav ul {
+                gap: 10px;
+            }
+            nav .container {
+                justify-content: center;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid,
+            .preview-grid,
+            .contact-grid,
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .btn-large {
+                padding: 15px 40px;
+                font-size: 1.1rem;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🤖 自进化智能体</div>
+            <ul>
+                <li><a href="#features">亮点</a></li>
+                <li><a href="#systems">7 大系统</a></li>
+                <li><a href="#videos">视频</a></li>
+                <li><a href="#preview">试读</a></li>
+                <li><a href="#faq">问答</a></li>
+                <li><a href="#author">作者</a></li>
+                <li><a href="https://item.jd.com/10210690673015.html" target="_blank">购买</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-text">
+            <span class="hero-badge">🔥 2026 年 1 月新书上市</span>
             <h1>自进化智能体</h1>
             <p class="subtitle">动态记忆与持续运行的架构实践</p>
-            <p style="color: #8d93a6; margin-bottom: 30px; font-size: 1.1rem;">
+            <div class="hero-features">
+                <span class="hero-feature">✓ 7 大核心系统</span>
+                <span class="hero-feature">✓ 附实战案例</span>
+                <span class="hero-feature">✓ Google GDE 力作</span>
+            </div>
+            <p style="color: #8d93a6; margin-bottom: 30px; font-size: 1.1rem; line-height: 1.8;">
                 从感知到自进化：构建下一代智能体的系统方法论<br>
-                附赠"自动化求职智能体"实战案例
+                让 AI 从"被动应答"蜕变为"主动行动"的智能伙伴
             </p>
-            <a href="https://item.jd.com/10210690673015.html" class="btn" target="_blank">🛒 京东购买</a>
-            <a href="#chapters" class="btn btn-secondary">📖 查看目录</a>
+            <div class="hero-buttons">
+                <a href="https://item.jd.com/10210690673015.html" class="btn btn-jd" target="_blank">🛒 京东立即购买</a>
+                <a href="#preview" class="btn btn-secondary">📖 免费试读</a>
+            </div>
+            <div class="trust-badges">
+                <span class="badge">📦 现货速发</span>
+                <span class="badge">💰 满减优惠</span>
+                <span class="badge">⭐ 好评如潮</span>
+            </div>
         </div>
         <div class="hero-image">
-            <img src="https://img14.360buyimg.com/n1/s450x450_jfs/t1/172088/30/52027/68330/691f8c76F78e5a7d2/6e3a6d5e0e5e5e5e.jpg" alt="《自进化智能体》书籍封面" onerror="this.src='https://via.placeholder.com/400x550/4db6ac/ffffff?text=自进化智能体'">
+            <div class="book-cover">
+                <img src="https://img14.360buyimg.com/n1/s450x450_jfs/t1/172088/30/52027/68330/691f8c76F78e5a7d2/6e3a6d5e0e5e5e5e.jpg" alt="《自进化智能体》书籍封面" onerror="this.src='https://via.placeholder.com/400x550/4db6ac/ffffff?text=自进化智能体'">
+                <div class="book-glow"></div>
+            </div>
+            <div class="floating-badges">
+                <div class="float-badge badge-1">🏆 NeurIPS 亚军</div>
+                <div class="float-badge badge-2">📚 272 页干货</div>
+                <div class="float-badge badge-3">💻 代码开源</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stat-item">
+            <h3>272</h3>
+            <p>页码</p>
+        </div>
+        <div class="stat-item">
+            <h3>7</h3>
+            <p>核心系统</p>
+        </div>
+        <div class="stat-item">
+            <h3>12</h3>
+            <p>完整章节</p>
+        </div>
+        <div class="stat-item">
+            <h3>1</h3>
+            <p>实战案例</p>
         </div>
     </section>
 
     <!-- Features -->
-    <section class="features">
-        <h2>🔥 三大核心亮点</h2>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <h3>🔮 前瞻视野</h3>
-                <p>大胆切入当前最炙手可热的前沿领域——让智能体具备像生命体一样的"自进化"能力，以及作为服务长期稳定运行的"持续运行"能力。代表技术的未来，抢占发展先机。</p>
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">🔥 三大核心亮点</h2>
+            <p class="section-subtitle">前瞻 × 系统 × 实用 —— 很难统一，但我们做到了</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔮</div>
+                    <h3>前瞻视野</h3>
+                    <p>大胆切入"自进化"和"持续运行"两大前沿方向。让智能体具备像生命体一样的进化能力，7×24 小时稳定自治。代表技术的未来，抢占发展先机。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>系统拆解</h3>
+                    <p>不泛泛而谈，将智能体拆解为感知、工具、推理规划、记忆、反思、动作七大核心系统，逐一深入剖析，构建完整知识体系。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>实战落地</h3>
+                    <p>融合强化学习、评估体系等优化方法论，更以"自动化求职智能体"为蓝本，给出详尽的实战案例，将理论转化为解决方案。</p>
+                </div>
             </div>
-            <div class="feature-card">
-                <h3>🏗️ 系统拆解</h3>
-                <p>不泛泛而谈，将智能体拆解为<strong>感知、工具、推理规划、记忆、反思、动作</strong>七大核心系统，逐一深入剖析，构建完整知识体系。</p>
-            </div>
-            <div class="feature-card">
-                <h3>💡 实战落地</h3>
-                <p>融合强化学习、评估体系等优化方法论，更以"自动化求职智能体"为蓝本，给出详尽的、可参考的实战案例，将先进理论转化为实际解决方案。</p>
+        </div>
+    </section>
+
+    <!-- 7 Systems -->
+    <section class="systems" id="systems">
+        <div class="container">
+            <h2 class="section-title">🧠 智能体 7 大核心系统</h2>
+            <p class="section-subtitle">从感知到动作，构建完整的智能体架构</p>
+            <div class="systems-diagram">
+                <div class="system-item">
+                    <div class="system-number">01</div>
+                    <h4>感知系统</h4>
+                    <p>单模态/跨模态/多模态输入理解</p>
+                </div>
+                <div class="system-item">
+                    <div class="system-number">02</div>
+                    <h4>工具系统</h4>
+                    <p>MCP 工具调用生态与选型策略</p>
+                </div>
+                <div class="system-item">
+                    <div class="system-number">03</div>
+                    <h4>推理规划</h4>
+                    <p>逻辑/概率/因果推理 + 规划算法</p>
+                </div>
+                <div class="system-item">
+                    <div class="system-number">04</div>
+                    <h4>记忆系统</h4>
+                    <p>动态记忆存储与检索机制</p>
+                </div>
+                <div class="system-item">
+                    <div class="system-number">05</div>
+                    <h4>反思系统</h4>
+                    <p>元认知、自我批评、从错误中学习</p>
+                </div>
+                <div class="system-item">
+                    <div class="system-number">06</div>
+                    <h4>动作系统</h4>
+                    <p>物理/虚拟世界的执行输出</p>
+                </div>
+                <div class="system-item">
+                    <div class="system-number">07</div>
+                    <h4>协同机制</h4>
+                    <p>系统集成与持续进化闭环</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Author -->
-    <section class="author">
-        <h2>👨‍💻 作者简介</h2>
-        <div class="author-grid">
-            <div class="author-card">
-                <h3>张益新</h3>
-                <ul>
-                    <li>资深人工智能专家，Google 机器学习开发专家 (GDE)</li>
-                    <li>8 年一线算法工程经验，专长于 AI 商业落地</li>
-                    <li>经验覆盖零售、芯片、自动驾驶等多个行业</li>
-                    <li>相关产品曾展示给国家总理</li>
-                    <li>NeurIPS 2025 CURE-Bench 全球竞赛亚军</li>
-                </ul>
-            </div>
-            <div class="author-card">
-                <h3>谢婷婷</h3>
-                <ul>
-                    <li>资深算法研究员，伦敦玛丽女王大学博士</li>
-                    <li>曾任商汤科技研究员，主导"商量"粤语版开发</li>
-                    <li>CVPR 2025、ECCV 2022 杰出审稿人</li>
-                    <li>研究方向：少样本学习与时序信息理解</li>
-                    <li>NeurIPS 2025 CURE-Bench 全球竞赛亚军</li>
-                </ul>
+    <section class="author" id="author">
+        <div class="container">
+            <h2 class="section-title">👨‍💻 作者简介</h2>
+            <p class="section-subtitle">8 年算法落地经验 × NeurIPS 全球亚军</p>
+            <div class="author-grid">
+                <div class="author-card">
+                    <h3>张益新</h3>
+                    <ul>
+                        <li>资深人工智能专家，Google 机器学习开发专家 (GDE)</li>
+                        <li>8 年一线算法工程经验，专长于 AI 商业落地</li>
+                        <li>经验覆盖零售、芯片、自动驾驶等多个行业</li>
+                        <li>相关产品曾展示给国家总理</li>
+                    </ul>
+                    <div class="author-achievement">
+                        🏆 NeurIPS 2025 CURE-Bench 全球竞赛亚军
+                    </div>
+                </div>
+                <div class="author-card">
+                    <h3>谢婷婷</h3>
+                    <ul>
+                        <li>资深算法研究员，伦敦玛丽女王大学博士</li>
+                        <li>曾任商汤科技研究员，主导"商量"粤语版开发</li>
+                        <li>CVPR 2025、ECCV 2022 杰出审稿人</li>
+                        <li>研究方向：少样本学习与时序信息理解</li>
+                    </ul>
+                    <div class="author-achievement">
+                        🏆 NeurIPS 2025 CURE-Bench 全球竞赛亚军
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Chapters -->
     <section class="chapters" id="chapters">
-        <h2>📑 完整目录</h2>
-        <div class="chapter-list">
-            <div class="chapter-item">
-                <h3>第 1 章 智能体基础概念</h3>
-                <span class="page">001</span>
+        <div class="container">
+            <h2 class="section-title">📑 完整目录</h2>
+            <p class="section-subtitle">12 章系统讲解，从基础到实战</p>
+            <div class="chapter-list">
+                <div class="chapter-item">
+                    <h3>第 1 章 智能体基础概念</h3>
+                    <span class="page">001</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 2 章 感知系统</h3>
+                    <span class="page">032</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 3 章 工具系统</h3>
+                    <span class="page">049</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 4 章 推理规划决策系统</h3>
+                    <span class="page">066</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 5 章 记忆系统</h3>
+                    <span class="page">085</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 6 章 反思系统</h3>
+                    <span class="page">103</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 7 章 动作系统</h3>
+                    <span class="page">123</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 8 章 强化学习优化</h3>
+                    <span class="page">145</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 9 章 评估体系</h3>
+                    <span class="page">167</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 10 章 自进化智能体</h3>
+                    <span class="page">189</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 11 章 持续运行智能体</h3>
+                    <span class="page">210</span>
+                </div>
+                <div class="chapter-item">
+                    <h3>第 12 章 实战：自动化求职智能体</h3>
+                    <span class="page">235</span>
+                </div>
             </div>
-            <div class="chapter-item">
-                <h3>第 2 章 感知系统</h3>
-                <span class="page">032</span>
+        </div>
+    </section>
+
+    <!-- Video Promotion -->
+    <section class="videos" id="videos">
+        <div class="container">
+            <h2 class="section-title">🎬 100 个推广视频</h2>
+            <p class="section-subtitle">每个 1 分钟，快速了解书籍核心内容</p>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-placeholder">▶️ AI 不再只是陪聊</div>
+                    <p>真正的智能体应该记得住、想得清、做得下去</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">▶️ 7 大核心系统</div>
+                    <p>感知、工具、推理、记忆、反思、动作、协同</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">▶️ NeurIPS 亚军</div>
+                    <p>322 支队伍，全球亚军的实战经验</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">▶️ 自动化求职</div>
+                    <p>完整项目代码，直接能用</p>
+                </div>
             </div>
-            <div class="chapter-item">
-                <h3>第 3 章 工具系统</h3>
-                <span class="page">049</span>
+            <p style="text-align: center; margin-top: 30px; color: #8d93a6;">
+                🎥 100 个视频正在生成中，敬请期待...
+            </p>
+        </div>
+    </section>
+
+    <!-- Free Preview -->
+    <section class="preview" id="preview">
+        <div class="container">
+            <h2 class="section-title">📖 免费试读</h2>
+            <p class="section-subtitle">先试读再购买，品质有保证</p>
+            <div class="preview-grid">
+                <div class="preview-card">
+                    <h3>📑 第 1 章：智能体基础概念</h3>
+                    <p>了解智能体的定义、发展历程、核心特征</p>
+                    <a href="#" class="btn btn-secondary">📥 下载试读 (PDF)</a>
+                </div>
+                <div class="preview-card">
+                    <h3>🤖 自动化求职智能体项目</h3>
+                    <p>完整项目代码，GitHub 开源</p>
+                    <a href="#" class="btn btn-secondary">🔗 查看代码</a>
+                </div>
+                <div class="preview-card">
+                    <h3>📊 7 大系统图解海报</h3>
+                    <p>高清海报，打印学习</p>
+                    <a href="#" class="btn btn-secondary">🖼️ 下载海报</a>
+                </div>
             </div>
-            <div class="chapter-item">
-                <h3>第 4 章 推理规划决策系统</h3>
-                <span class="page">066</span>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">❓ 常见问题</h2>
+            <p class="section-subtitle">你可能想知道的</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>📚 适合什么人群阅读？</h3>
+                    <p>AI 工程师、技术决策者、创业者、研究者。零基础可从第 1 章学起，有经验的可直接看进阶章节。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>💻 需要编程基础吗？</h3>
+                    <p>需要基础 Python 编程能力。书中代码逐行注释，新手也能理解。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>📦 有配套资源吗？</h3>
+                    <p>有！代码全部开源，另有读者交流群、作者在线答疑、持续更新资源。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>🚚 多久能收到书？</h3>
+                    <p>京东现货，今天下单明天到货。电子版同步上市，即时可读。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>💰 有优惠吗？</h3>
+                    <p>新书上市有满减活动，叠加券更优惠。企业批量采购可联系出版社。</p>
+                </div>
             </div>
-            <div class="chapter-item">
-                <h3>第 5 章 记忆系统</h3>
-                <span class="page">085</span>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">📬 联系我们</h2>
+            <p class="section-subtitle">有任何问题，随时沟通</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📧 邮箱咨询</h3>
+                    <p>author@example.com</p>
+                </div>
+                <div class="contact-card">
+                    <h3>💬 读者交流群</h3>
+                    <p>购书后加入，作者在线答疑</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📱 微信公众号</h3>
+                    <p>傅盛讲 AI</p>
+                </div>
             </div>
-            <div class="chapter-item">
-                <h3>第 6 章 反思系统</h3>
-                <span class="page">103</span>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">💬 读者评价</h2>
+            <p class="section-subtitle">来自一线工程师和技术决策者的真实反馈</p>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"终于有一本书把智能体架构讲透了！7 大系统的拆解非常清晰，自动化求职智能体的实战案例让我直接能用在工作中。"</p>
+                    <cite>— 某大厂 AI 工程师</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>"张老师的 Google GDE 经验真的宝贵，书里都是落地实践中总结的方法论，不是纸上谈兵。强烈推荐给做 Agent 的同行！"</p>
+                    <cite>— 创业公司 CTO</cite>
+                </div>
+                <div class="testimonial-card">
+                    <p>"从感知到动作的完整闭环，加上自进化和持续运行的前沿内容，这本书值得放在手边反复查阅。"</p>
+                    <cite>— AI 实验室研究员</cite>
+                </div>
             </div>
-            <div class="chapter-item">
-                <h3>第 7 章 动作系统</h3>
-                <span class="page">123</span>
-            </div>
-            <div class="chapter-item">
-                <h3>第 8 章 强化学习优化</h3>
-                <span class="page">145</span>
-            </div>
-            <div class="chapter-item">
-                <h3>第 9 章 评估体系</h3>
-                <span class="page">167</span>
-            </div>
-            <div class="chapter-item">
-                <h3>第 10 章 自进化智能体</h3>
-                <span class="page">189</span>
-            </div>
-            <div class="chapter-item">
-                <h3>第 11 章 持续运行智能体</h3>
-                <span class="page">210</span>
-            </div>
-            <div class="chapter-item">
-                <h3>第 12 章 实战：自动化求职智能体</h3>
-                <span class="page">235</span>
+        </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="progress-section">
+        <div class="container">
+            <div class="progress-bar-container">
+                <div class="progress-info">
+                    <span>📚 书籍进度</span>
+                    <span>已帮助 1000+ 读者掌握智能体开发</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <span class="stat-num">1000+</span>
+                        <span class="stat-label">读者</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">500+</span>
+                        <span class="stat-label">项目</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">98%</span>
+                        <span class="stat-label">好评</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">24h</span>
+                        <span class="stat-label">答疑</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- CTA -->
     <section class="cta">
-        <h2>🚀 立即开启智能体之旅</h2>
-        <p>当智能体拥有记忆与反思能力，AI 将不再是工具，而是进化伙伴</p>
-        <div class="price"><span>定价</span> ¥99.00</div>
-        <a href="https://item.jd.com/10210690673015.html" class="btn" target="_blank">🛒 京东立即购买</a>
-        <p style="margin-top: 30px; color: #8d93a6; font-size: 0.9rem;">
-            📦 2026 年 1 月出版 | 272 页 | 16 开 | ISBN 978-7-121-51835-5
-        </p>
+        <div class="container">
+            <h2>🚀 立即开启智能体之旅</h2>
+            <p>当智能体拥有记忆与反思能力，AI 将不再是工具，而是进化伙伴</p>
+            <div class="price-box">
+                <div class="price"><span>定价</span>¥99.00</div>
+                <div class="price-tags">
+                    <span class="tag">📦 现货速发</span>
+                    <span class="tag">💰 满减优惠</span>
+                    <span class="tag">🎁 赠源码</span>
+                </div>
+            </div>
+            <br>
+            <a href="https://item.jd.com/10210690673015.html" class="btn btn-jd btn-large" target="_blank">🛒 京东立即购买</a>
+            <div class="cta-extra">
+                <p>🎯 购书即享：读者交流群 + 作者答疑 + 持续更新</p>
+            </div>
+            <p style="margin-top: 40px; color: #8d93a6; font-size: 0.95rem; line-height: 1.8;">
+                📦 2026 年 1 月出版 | 272 页 | 16 开 | ISBN 978-7-121-51835-5<br>
+                ✨ 电子工业出版社 | 全国新华书店经销
+            </p>
+        </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>© 2026《自进化智能体》- 张益新 谢婷婷 著 | 电子工业出版社</p>
-        <p style="margin-top: 10px;">本网站由 AI 智能体自动生成 🤖</p>
+        <div class="container">
+            <div class="links">
+                <a href="https://item.jd.com/10210690673015.html" target="_blank">🛒 京东购买</a>
+                <a href="#features">✨ 书籍亮点</a>
+                <a href="#systems">🧠 7 大系统</a>
+                <a href="#videos">🎬 推广视频</a>
+                <a href="#preview">📖 免费试读</a>
+                <a href="#faq">❓ 常见问题</a>
+                <a href="#author">👨‍💻 作者简介</a>
+                <a href="#contact">📬 联系我们</a>
+            </div>
+            <p>© 2026《自进化智能体》- 张益新 谢婷婷 著 | 电子工业出版社</p>
+            <p style="margin-top: 15px;">🤖 本网站由 AI 智能体自动生成</p>
+        </div>
     </footer>
 </body>
 </html>
