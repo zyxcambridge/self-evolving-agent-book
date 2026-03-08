@@ -1,0 +1,26 @@
+{
+  "name": "self-evolving-agent-book",
+  "version": "1.0.0",
+  "description": "《自进化智能体》书籍官方网站 - 动态记忆与持续运行的架构实践",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=8080",
+    "build": "echo 'No build step required - static HTML'",
+    "deploy": "echo 'Deployed via GitHub Actions'"
+  },
+  "keywords": [
+    "AI",
+    "Agent",
+    "自进化智能体",
+    "动态记忆",
+    "持续运行",
+    "Google GDE"
+  ],
+  "author": "张益新 & 谢婷婷",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zyxcambridge/self-evolving-agent-book.git"
+  },
+  "homepage": "https://zyxcambridge.github.io/self-evolving-agent-book/"
+}
